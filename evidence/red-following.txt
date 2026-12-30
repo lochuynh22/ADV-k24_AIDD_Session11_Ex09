@@ -1,0 +1,55 @@
+Mutation: AND date >= ? -> AND date > ?
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (244.2626ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.9042ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (12.8775ms)
+✔ hai lịch liền kề đều được nhận (14.6671ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (16.3448ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.116ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (21.1121ms)
+✔ hủy lịch không tồn tại trả 404 (4.2614ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (13.6631ms)
+✔ GET lọc đúng chủ lịch và sắp ngày tăng dần (282.7169ms)
+✔ POST từ chối số tuần ngoài 2–12 hoặc không nguyên, không ghi lịch (241.9013ms)
+✔ POST skipConflicts chỉ lưu hai tuần trống cùng mã chuỗi (241.9844ms)
+✖ PATCH following hủy từ buổi được chọn, giữ nguyên buổi trước (168.0035ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1111.4389
+
+✖ failing tests:
+
+test at tests\booking-contracts.test.js:49:1
+✖ PATCH following hủy từ buổi được chọn, giữ nguyên buổi trước (168.0035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+        cancelledIds: [
+  -       5,
+          6
+        ],
+        id: 5,
+        ok: true,
+        status: 'cancelled'
+  
+      at TestContext.<anonymous> (tests/booking-contracts.test.js:55:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { ok: true, id: 5, status: 'cancelled', cancelledIds: [Array] } },
+    expected: { status: 200, body: { ok: true, id: 5, status: 'cancelled', cancelledIds: [Array] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

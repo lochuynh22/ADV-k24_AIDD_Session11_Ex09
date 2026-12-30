@@ -1,0 +1,46 @@
+Mutation: && !skipConflicts -> && true
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (266.7577ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.8739ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (14.5836ms)
+✔ hai lịch liền kề đều được nhận (15.6326ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (19.8588ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (10.697ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (25.018ms)
+✔ hủy lịch không tồn tại trả 404 (6.8249ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (17.0683ms)
+✔ GET lọc đúng chủ lịch và sắp ngày tăng dần (369.3313ms)
+✔ POST từ chối số tuần ngoài 2–12 hoặc không nguyên, không ghi lịch (301.9704ms)
+✖ POST skipConflicts chỉ lưu hai tuần trống cùng mã chuỗi (224.7895ms)
+✔ PATCH following hủy từ buổi được chọn, giữ nguyên buổi trước (223.5372ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1346.5457
+
+✖ failing tests:
+
+test at tests\booking-contracts.test.js:32:1
+✖ POST skipConflicts chỉ lưu hai tuần trống cùng mã chuỗi (224.7895ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (tests/booking-contracts.test.js:38:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

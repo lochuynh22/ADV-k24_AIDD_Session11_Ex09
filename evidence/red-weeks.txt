@@ -1,0 +1,71 @@
+Mutation: weeks > 12 -> weeks > 13
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (263.7246ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (7.9987ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (32.5014ms)
+✔ hai lịch liền kề đều được nhận (29.063ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (25.1536ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (13.0586ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (33.1698ms)
+✔ hủy lịch không tồn tại trả 404 (3.9356ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (20.7328ms)
+✔ GET lọc đúng chủ lịch và sắp ngày tăng dần (327.9412ms)
+✖ POST từ chối số tuần ngoài 2–12 hoặc không nguyên, không ghi lịch (309.6462ms)
+✔ POST skipConflicts chỉ lưu hai tuần trống cùng mã chuỗi (225.2379ms)
+✔ PATCH following hủy từ buổi được chọn, giữ nguyên buổi trước (241.8438ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1293.3086
+
+✖ failing tests:
+
+test at tests\booking-contracts.test.js:22:1
+✖ POST từ chối số tuần ngoài 2–12 hoặc không nguyên, không ghi lịch (309.6462ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     createdCount: 13,
+  +     dates: [
+  +       '2099-03-02',
+  +       '2099-03-09',
+  +       '2099-03-16',
+  +       '2099-03-23',
+  +       '2099-03-30',
+  +       '2099-04-06',
+  +       '2099-04-13',
+  +       '2099-04-20',
+  +       '2099-04-27',
+  +       '2099-05-04',
+  +       '2099-05-11',
+  +       '2099-05-18',
+  +       '2099-05-25'
+  +     ],
+  +     ok: true,
+  +     seriesId: '78ced983-4019-4614-b395-51261ab4392c'
+  -     error: 'Số tuần lặp phải là số nguyên từ 2 đến 12'
+      },
+  +   status: 201
+  -   status: 400
+    }
+  
+      at TestContext.<anonymous> (tests/booking-contracts.test.js:25:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 201, body: { ok: true, createdCount: 13, seriesId: '78ced983-4019-4614-b395-51261ab4392c', dates: [Array] } },
+    expected: { status: 400, body: { error: 'Số tuần lặp phải là số nguyên từ 2 đến 12' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
